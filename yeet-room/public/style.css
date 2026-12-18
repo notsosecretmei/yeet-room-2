@@ -1,0 +1,109 @@
+/* YEET Room design system
+   Calm, editorial pages (Tinguin-style serif + warm cards, Mandarin Bean-style whitespace and thin line art)
+   with loud, playful moments for the throw, the catch and the tomato. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  --bg: #FBF8FF;
+  --surface: #FFFFFF;
+  --soft: #F3ECFF;
+  --ink: #21133F;
+  --muted: #6B5E86;
+  --line: #E6DDF5;
+  --violet: #7139C6;
+  --violet-2: #5D2AAE;
+  --lav: #B68AFF;
+  --pink: #F5C7FF;
+  --ok: #1F9D6B;
+  --warn: #D9534F;
+  --shadow: 0 1px 0 rgba(33,19,63,.04), 0 12px 32px -16px rgba(33,19,63,.25);
+  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 22px;
+}
+:root[data-theme='dark'] {
+  --bg: #150A2B; --surface: #21133F; --soft: #2C1A52; --ink: #F6F0FF; --muted: #B9A9D8; --line: #3A2766;
+  --shadow: 0 12px 32px -16px rgba(0,0,0,.6);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh;
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.05; margin: 0; }
+h1 { font-size: clamp(44px, 7vw, 84px); }
+h2 { font-size: clamp(30px, 4vw, 46px); }
+h3 { font-size: 26px; }
+p { margin: 0; }
+a { color: var(--violet); }
+button { font: inherit; color: inherit; cursor: pointer; }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+.serif { font-family: var(--serif); }
+.em { font-style: italic; color: var(--violet); }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* top nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 18px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 30px; text-decoration: none; color: var(--ink); }
+.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--ink); display: grid; place-items: center; }
+.logo svg { width: 22px; height: 22px; }
+.spacer { flex: 1; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); transition: transform .15s ease, box-shadow .15s ease, background .15s; }
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.primary { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 10px 24px -10px var(--violet); }
+.btn.primary:hover { background: var(--violet-2); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.pink { background: var(--pink); border-color: var(--pink); color: #3a1670; }
+.btn.danger { color: var(--warn); }
+.btn.big { padding: 16px 28px; font-size: 17px; }
+.btn.sm { padding: 7px 13px; font-size: 13px; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+.icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; }
+
+/* labels */
+.eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: 12.5px; font-weight: 500; }
+.pill.live { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
+.pill.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.4s infinite; }
+.pill.warn { background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); }
+@keyframes pulse { 50% { opacity: .25; transform: scale(.7); } }
+
+/* cards */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; }
+.card.soft { background: var(--soft); border-color: transparent; }
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+
+/* form fields */
+input[type=text], input[type=url], textarea, select {
+  width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 12px 14px; font: inherit; outline: none;
+}
+input:focus, textarea:focus { border-color: var(--lav); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lav) 25%, transparent); }
+textarea { resize: vertical; min-height: 84px; }
+label.field { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+
+/* tabs */
+.tabs { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; gap: 2px; }
+.tabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--muted); }
+.tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(33,19,63,.12); }
+
+/* toast */
+#toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 14px; opacity: 0; pointer-events: none; transition: .3s; z-index: 100; max-width: 90vw; text-align: center; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* thin line-art, Mandarin Bean-style */
+.lineart { stroke: var(--violet); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lineart .a { stroke: var(--lav); }
+.lineart .p { fill: var(--pink); stroke: none; opacity: .7; }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 16px; }
+  .nav .wrap { height: 60px; }
+}

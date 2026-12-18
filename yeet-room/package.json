@@ -1,0 +1,21 @@
+{
+  "name": "yeet-room",
+  "version": "0.1.0",
+  "description": "YEET Room - throw, catch and respond to digital content together",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/gesture.test.js && node test/e2e.js",
+    "get-model": "node scripts/get-model.js",
+    "postinstall": "node scripts/get-model.js"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "1.4.0",
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

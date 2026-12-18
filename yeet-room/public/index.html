@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YEET Room: Don't just send it. YEET it.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2321133F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23F5C7FF%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .hero { padding: 88px 0 56px; text-align: center; position: relative; overflow: hidden; }
+  .hero h1 .em { display: inline-block; }
+  .hero p.lead { max-width: 620px; margin: 22px auto 0; font-size: 19px; color: var(--muted); }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .join-box { display: inline-flex; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 20px; align-items: center; }
+  .join-box input { border: 0; box-shadow: none !important; background: transparent; width: 110px; padding: 8px 0; font-weight: 700; letter-spacing: .25em; text-transform: uppercase; font-size: 18px; }
+  .join-box input::placeholder { letter-spacing: .05em; font-weight: 500; text-transform: none; font-size: 15px; }
+  .floaties { position: absolute; inset: 0; pointer-events: none; }
+  .floaty { position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); animation: bob 6s ease-in-out infinite; }
+  .floaty small { display: block; color: var(--muted); font-weight: 500; }
+  @keyframes bob { 50% { transform: translateY(-14px) rotate(var(--r2, 2deg)); } }
+  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 24px 0 72px; }
+  .act { padding: 26px 22px; }
+  .act .eyebrow { display: block; }
+  .act svg { display: block; width: 74px; height: 74px; margin: 14px 0 10px; }
+  .act h3 { margin: 6px 0 8px; }
+  .act p { color: var(--muted); font-size: 15px; }
+  .band { background: var(--soft); border-radius: 36px; padding: 56px 40px; margin-bottom: 72px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .steps { display: grid; gap: 14px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; }
+  .step b { width: 30px; height: 30px; flex: none; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 14px; }
+  .step span { color: var(--muted); font-size: 14.5px; display: block; }
+  .trust { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; padding-bottom: 80px; }
+  .trust div h4 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+  .trust div p { color: var(--muted); font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) { .actions { grid-template-columns: 1fr 1fr; } .band { grid-template-columns: 1fr; padding: 36px 22px; } .trust { grid-template-columns: 1fr; } .floaty { display: none; } }
+  @media (max-width: 520px) { .actions { grid-template-columns: 1fr; } .hero { padding-top: 56px; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="logo" id="logo"></span>YEET Room</a>
+    <span class="spacer"></span>
+    <button class="icon-btn" onclick="toggleTheme()" title="Light / dark" aria-label="Toggle theme">☾</button>
+    <a class="btn dark" href="/host">Start a room</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="floaties" aria-hidden="true">
+      <div class="floaty" style="left:5%;top:110px;--r2:-3deg">📄 Slides.pdf<small>caught by 18</small></div>
+      <div class="floaty" style="right:5%;top:96px;--r2:3deg;animation-delay:-2s">📊 Quick poll<small>Which topic next?</small></div>
+      <div class="floaty" style="left:3%;top:330px;--r2:2deg;animation-delay:-4s">🔗 Today's notes<small>link</small></div>
+      <div class="floaty" style="right:3%;top:330px;--r2:-2deg;animation-delay:-1s">🍅 Missed it!<small>only you can see this</small></div>
+    </div>
+    <span class="eyebrow">Shared-space interaction · no app · no account</span>
+    <h1 style="margin-top:16px">Don't just send it.<br><span class="em">YEET</span> it.</h1>
+    <p class="lead">Pinch the air, throw a slide, and watch it land on every phone in the room. Your audience scans once, catches with a swipe and throws questions right back.</p>
+    <div class="cta">
+      <a class="btn primary big" href="/host">Create a room</a>
+      <form class="join-box" id="joinForm">
+        <input id="code" type="text" maxlength="4" placeholder="Room code" autocomplete="off" autocapitalize="characters" aria-label="Room code">
+        <button class="btn dark" type="submit">Join</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="actions">
+      <article class="card act">
+        <span class="eyebrow">01 · Host</span>
+        <svg class="lineart" viewBox="0 0 80 80"><circle class="p" cx="40" cy="42" r="26"/><path d="M30 46V28a4 4 0 0 1 8 0v10"/><path d="M38 36v-8a4 4 0 0 1 8 0v10"/><path d="M46 38v-5a4 4 0 0 1 8 0v14c0 9-6 15-14 15-6 0-10-3-13-8l-5-9a3 3 0 0 1 5-3l3 4"/><path class="a" d="M60 18l8-8M64 26l9-2M54 12l1-9"/></svg>
+        <h3>YEET</h3>
+        <p>Grab an image, link, poll or question with a pinch and throw it into the room. Prefer a button? There's always a Send button too.</p>
+      </article>
+      <article class="card act">
+        <span class="eyebrow">02 · Audience</span>
+        <svg class="lineart" viewBox="0 0 80 80"><rect class="p" x="24" y="10" width="34" height="60" rx="7"/><rect x="24" y="10" width="34" height="60" rx="7"/><path d="M36 15h10"/><path class="a" d="M12 30c8-2 14 2 18 8M12 40c6-1 10 2 13 6"/><rect x="33" y="30" width="16" height="14" rx="3"/><path d="M38 52h6"/></svg>
+        <h3>CATCH</h3>
+        <p>Floating cards drift onto every phone. Swipe to catch, save it, open it, react to it. Miss it and a tomato splats on your own screen only.</p>
+      </article>
+      <article class="card act">
+        <span class="eyebrow">03 · Audience</span>
+        <svg class="lineart" viewBox="0 0 80 80"><circle class="p" cx="42" cy="44" r="22"/><path d="M42 22c-2-6-8-8-12-6 3 1 5 3 6 6M42 22c2-6 8-8 12-6-3 1-5 3-6 6"/><circle cx="42" cy="44" r="22"/><path class="a" d="M14 20l6 4M10 34l8 1M18 60l6-4"/><path d="M34 40h0M50 40h0M35 52c4 4 10 4 14 0"/></svg>
+        <h3>THROW BACK</h3>
+        <p>Questions (even anonymous ones), photos, links and feedback fly back to the host's inbox. Polls update live.</p>
+      </article>
+      <article class="card act">
+        <span class="eyebrow">04 · Everyone</span>
+        <svg class="lineart" viewBox="0 0 80 80"><rect class="p" x="10" y="20" width="60" height="42" rx="8"/><rect x="10" y="20" width="60" height="42" rx="8"/><path d="M22 34h22M22 42h36M22 50h14"/><circle class="a" cx="60" cy="30" r="3"/><path d="M26 70h28"/></svg>
+        <h3>THE ROOM</h3>
+        <p>Everything shared lives in a temporary room with a recap at the end. When the host ends the session, the room is gone.</p>
+      </article>
+    </div>
+
+    <div class="band">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2 style="margin:12px 0 14px">Three steps, <span class="em">zero</span> downloads.</h2>
+        <p class="muted" style="max-width:420px">Built for lecture halls, pitch nights, workshops and classrooms where everyone is already holding a phone.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><b>1</b><div>Host opens YEET Room on a laptop<span>The room code and QR code appear right away.</span></div></div>
+        <div class="step"><b>2</b><div>Audience scans, no sign-up<span>They get a fun random name. No phone numbers.</span></div></div>
+        <div class="step"><b>3</b><div>Pinch, throw, catch, respond<span>Hand tracking runs in the host's browser. The camera never leaves the laptop.</span></div></div>
+      </div>
+    </div>
+
+    <div class="trust">
+      <div><h4>Camera stays on the laptop</h4><p>Hand tracking runs locally in the host's browser. No video is recorded or sent to participants or to our server.</p></div>
+      <div><h4>Gestures with a safety net</h4><p>Hand landmarks come from Google's MediaPipe. The pinch-and-throw logic is YEET's own. If tracking fails, the Send button does the same job.</p></div>
+      <div><h4>Temporary by design</h4><p>Rooms live in memory and disappear when the host ends the session. Participants are anonymous.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">YEET Room · Ideathon prototype for The AI Academy Nigeria</div></footer>
+
+<script src="/shared.js"></script>
+<script>
+  $('#logo').innerHTML = LOGO_SVG;
+  $('#joinForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const c = $('#code').value.trim().toUpperCase();
+    if (c.length === 4) location.href = '/join?room=' + encodeURIComponent(c);
+    else toast('Room codes have 4 characters');
+  });
+</script>
+</body>
+</html>

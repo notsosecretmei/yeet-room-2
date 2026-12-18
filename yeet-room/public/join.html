@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#21133F">
+<title>YEET Room</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2321133F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23F5C7FF%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<style>
+  html, body { height: 100%; overscroll-behavior: none; }
+  body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .top { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .top .brand { font-size: 24px; }
+  .top .logo { width: 30px; height: 30px; border-radius: 9px; } .top .logo svg { width: 18px; height: 18px; }
+  .banner { background: var(--warn); color: #fff; text-align: center; padding: 6px; font-size: 13px; font-weight: 600; }
+  .view { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+  .pane { position: absolute; inset: 0; overflow: auto; padding: 18px 16px 24px; display: none; }
+  .pane.on { display: block; }
+  .nav-b { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
+  .nav-b button { border: 0; background: none; padding: 10px 4px 9px; font-size: 12px; font-weight: 600; color: var(--muted); display: grid; gap: 2px; justify-items: center; position: relative; }
+  .nav-b button span { font-size: 21px; line-height: 1; }
+  .nav-b button.on { color: var(--violet); }
+  .nav-b .dot { position: absolute; top: 6px; left: 56%; min-width: 17px; height: 17px; border-radius: 9px; background: var(--pink); color: #3a1670; font-size: 11px; display: none; place-items: center; padding: 0 4px; }
+
+  /* join screen */
+  .center { min-height: 100%; display: grid; place-items: center; text-align: center; padding: 20px; }
+  .center h1 { font-size: 46px; margin: 10px 0 12px; }
+  .codein { font-family: var(--serif); font-size: 44px; letter-spacing: .3em; text-align: center; text-transform: uppercase; padding-left: .3em; }
+
+  /* catch stage */
+  #catchPane { padding: 0; background: radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--lav) 28%, var(--bg)), var(--bg) 62%); overflow: hidden; touch-action: none; }
+  .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; }
+  .wait svg { width: 110px; height: 110px; animation: bob 3.2s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-12px); } }
+  .hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: var(--muted); font-size: 13px; pointer-events: none; }
+  .queue { position: absolute; top: 14px; right: 14px; }
+  .fcard { position: absolute; left: 50%; top: 50%; width: min(78vw, 330px); margin: -150px 0 0 calc(min(78vw, 330px) / -2); background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 14px; box-shadow: 0 26px 50px -20px rgba(33,19,63,.55); touch-action: none; user-select: none; cursor: grab; will-change: transform; }
+  .fcard .inner { animation: bobc 2.6s ease-in-out infinite; }
+  @keyframes bobc { 50% { transform: translateY(-8px) rotate(.6deg); } }
+  .fcard.enter { animation: flyin .7s cubic-bezier(.2,.9,.25,1.1) both; }
+  @keyframes flyin { from { transform: translateY(-120vh) rotate(-18deg) scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
+  .fcard .pic { height: 190px; border-radius: 18px; background: var(--soft) center/cover; display: grid; place-items: center; font-size: 60px; }
+  .fcard .ttl { font-family: var(--serif); font-size: 26px; line-height: 1.1; margin: 12px 4px 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .fcard .tm { height: 5px; border-radius: 9px; background: var(--soft); margin: 10px 4px 2px; overflow: hidden; }
+  .fcard .tm i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--violet), var(--pink)); transform-origin: left; }
+  .fcard.go { transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .45s; transform: translateY(-60vh) scale(.3) rotate(10deg) !important; opacity: 0; }
+  .sparkle { position: absolute; pointer-events: none; font-size: 22px; animation: spark .9s ease-out forwards; }
+  @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2) rotate(180deg); opacity: 0; } }
+
+  /* tomato */
+  .tomato { position: fixed; inset: 0; z-index: 80; pointer-events: none; display: grid; place-items: center; }
+  .tomato .t { font-size: 90px; animation: tomThrow .45s ease-in forwards; }
+  .tomato .splat { position: absolute; left: 50%; top: 46%; width: 92vmin; height: 92vmin; margin: -46vmin 0 0 -46vmin; opacity: 0; animation: splat 3.2s .4s ease-out forwards; }
+  .tomato .splat svg { width: 100%; height: 100%; overflow: visible; }
+  .tomato .lbl { position: absolute; bottom: 24%; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 999px; font-weight: 600; opacity: 0; animation: lbl 3s .5s forwards; }
+  @keyframes tomThrow { from { transform: translateY(70vh) scale(.2); } to { transform: translateY(0) scale(1.6); opacity: 0; } }
+  @keyframes splat { 0% { opacity: 0; transform: scale(.7); } 8% { opacity: 1; transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+  @keyframes lbl { 10%,80% { opacity: 1; } 100% { opacity: 0; } }
+
+  /* room list */
+  .rcard { display: flex; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 10px; margin-bottom: 10px; width: 100%; text-align: left; }
+  .rcard .th { width: 56px; height: 56px; border-radius: 12px; background: var(--soft) center/cover; display: grid; place-items: center; font-size: 24px; flex: none; }
+  .rcard .tt { font-weight: 600; font-size: 15px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .rcard small { color: var(--muted); }
+
+  /* sheet */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(21,10,43,.5); z-index: 50; display: none; }
+  .sheet-bg.on { display: block; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; background: var(--bg); border-radius: 28px 28px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -20px 50px -20px rgba(33,19,63,.5); }
+  .sheet.on { transform: none; }
+  .grab { width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 0 auto 14px; }
+  .sheet img.full { width: 100%; max-height: 46dvh; object-fit: contain; background: var(--soft); border-radius: 18px; display: block; margin-bottom: 12px; }
+  .react { display: flex; gap: 8px; margin: 14px 0; }
+  .react button { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; font-size: 22px; padding: 8px 0; }
+  .react button:active { transform: scale(1.25); }
+  .opt { display: block; width: 100%; text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; position: relative; overflow: hidden; font-weight: 600; }
+  .opt .f { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--lav) 35%, transparent); width: 0; transition: width .4s; }
+  .opt span { position: relative; display: flex; justify-content: space-between; }
+  .opt.mine { border-color: var(--violet); }
+  .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
+  .seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 10px 2px; font-size: 12px; font-weight: 600; display: grid; gap: 2px; justify-items: center; }
+  .seg button span { font-size: 20px; }
+  .seg button.on { border-color: var(--violet); background: var(--soft); color: var(--violet); }
+  .toggle { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 14px; }
+  .toggle input { width: 20px; height: 20px; accent-color: var(--violet); }
+  .fly-out { animation: flyout .6s ease-in forwards; }
+  @keyframes flyout { to { transform: translateY(-40vh) scale(.5) rotate(8deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="brand" href="/"><span class="logo" id="logo"></span>YEET</a>
+  <span class="spacer"></span>
+  <span class="pill" id="who" style="display:none"></span>
+  <span class="pill" id="roomPill" style="display:none"></span>
+</div>
+<div class="banner hidden" id="banner"></div>
+
+<div class="view">
+  <!-- join form -->
+  <div class="pane on" id="joinPane">
+    <div class="center"><div>
+      <span class="eyebrow">Join a room</span>
+      <h1>Enter the <span class="em">code</span></h1>
+      <p class="muted" style="margin-bottom:22px">It's on the host's screen. No account needed.</p>
+      <form id="joinForm" style="display:grid;gap:12px;max-width:300px;margin:0 auto">
+        <input class="codein" id="codeIn" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" aria-label="Room code">
+        <button class="btn primary big" type="submit">Join room</button>
+        <p id="joinErr" style="color:var(--warn);font-size:14px;min-height:20px"></p>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- catch -->
+  <div class="pane" id="catchPane">
+    <div class="wait" id="wait"><div>
+      <svg class="lineart" viewBox="0 0 80 80"><circle class="p" cx="40" cy="42" r="24"/><path d="M30 46V28a4 4 0 0 1 8 0v10"/><path d="M38 36v-8a4 4 0 0 1 8 0v10"/><path d="M46 38v-5a4 4 0 0 1 8 0v14c0 9-6 15-14 15-6 0-10-3-13-8l-5-9a3 3 0 0 1 5-3l3 4"/><path class="a" d="M62 16l6-6M66 26l8-2"/></svg>
+      <h2 style="margin:14px 0 6px">You're in.</h2>
+      <p class="muted">Get ready. When the host throws something, <b>swipe up</b> to catch it.</p>
+    </div></div>
+    <span class="pill queue hidden" id="queue"></span>
+    <div class="hint hidden" id="hint">⬆ swipe up to catch it</div>
+  </div>
+
+  <!-- room -->
+  <div class="pane" id="roomPane">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="font-size:34px">The Room</h2>
+      <div class="tabs"><button class="on" data-f="all">All</button><button data-f="saved">Saved</button></div></div>
+    <div id="roomList"><p class="muted">Nothing thrown yet.</p></div>
+  </div>
+
+  <!-- throw back -->
+  <div class="pane" id="backPane">
+    <h2 style="font-size:34px;margin-bottom:4px">Throw back</h2>
+    <p class="muted" style="margin-bottom:14px">Send something to the host.</p>
+    <div class="seg" id="seg">
+      <button class="on" data-k="question"><span>❓</span>Question</button>
+      <button data-k="photo"><span>📷</span>Photo</button>
+      <button data-k="link"><span>🔗</span>Link</button>
+      <button data-k="feedback"><span>💬</span>Feedback</button>
+    </div>
+    <form id="backForm">
+      <div id="backFields"></div>
+      <label class="toggle"><input type="checkbox" id="anon"> Send anonymously</label>
+      <button class="btn primary big" style="width:100%" type="submit" id="backBtn">Throw it 🚀</button>
+    </form>
+  </div>
+
+  <!-- ended -->
+  <div class="pane" id="endPane">
+    <div class="center"><div style="max-width:420px;width:100%">
+      <span class="eyebrow">Room closed</span><h1 style="font-size:42px">That was a <span class="em">YEET</span>.</h1>
+      <p class="muted" style="margin-bottom:18px">The host ended the session. Here's what was shared:</p>
+      <div id="endList" style="text-align:left"></div>
+      <a class="btn" href="/" style="margin-top:14px">Done</a>
+    </div></div>
+  </div>
+</div>
+
+<nav class="nav-b hidden" id="navb">
+  <button class="on" data-p="catchPane"><span>🙌</span>Catch</button>
+  <button data-p="roomPane"><span>🫧</span>The Room<i class="dot" id="roomDot"></i></button>
+  <button data-p="backPane"><span>🚀</span>Throw back</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared.js"></script>
+<script src="/join.js"></script>
+</body>
+</html>

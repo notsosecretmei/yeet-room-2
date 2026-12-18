@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YEET Room · Host</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2321133F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23F5C7FF%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body { overflow-x: hidden; }
+  .wrap.wide { max-width: 1560px; }
+  .start { min-height: calc(100dvh - 68px); display: grid; place-items: center; text-align: center; padding: 40px 20px; }
+  .start h1 { font-size: clamp(40px, 6vw, 68px); margin: 14px 0 16px; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr) 380px; gap: 20px; padding: 22px 0 60px; align-items: start; }
+  .col { display: grid; gap: 20px; }
+  .code { font-family: var(--serif); font-size: 64px; letter-spacing: .12em; line-height: 1; text-align: center; margin: 6px 0 2px; padding-left: .12em; }
+  .qr { background: #fff; border-radius: 18px; padding: 10px; border: 1px solid var(--line); }
+  .qr img { width: 100%; display: block; image-rendering: pixelated; }
+  .joinurl { font-size: 12.5px; color: var(--muted); word-break: break-all; text-align: center; margin-top: 10px; }
+  .people { display: flex; flex-wrap: wrap; gap: 6px; max-height: 150px; overflow: auto; }
+  .chip { display: inline-flex; gap: 6px; align-items: center; background: var(--soft); border-radius: 999px; padding: 4px 10px; font-size: 12.5px; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+  .chip.off { opacity: .45; } .chip.off i { background: var(--muted); }
+  .big-num { font-family: var(--serif); font-size: 46px; line-height: 1; }
+
+  /* camera stage */
+  .stage { position: relative; aspect-ratio: 16 / 10; background: #120a26; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+  .stage video, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .stage video { transform: scaleX(-1); opacity: .9; }
+  .cam-off { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; color: #e9dcff; background: radial-gradient(circle at 50% 30%, #3a1c78, #120a26 70%); }
+  .cam-off p { max-width: 420px; margin: 8px auto 18px; color: #c9b6ee; font-size: 14.5px; }
+  .hud { position: absolute; left: 14px; right: 14px; top: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .hud .tag { background: rgba(18,10,38,.72); backdrop-filter: blur(6px); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; }
+  .hud .tag.hot { background: var(--violet); }
+  .hud .tag.priv { margin-left: auto; font-weight: 500; opacity: .9; }
+  .ghost { position: absolute; width: 150px; transform: translate(-50%, -50%) rotate(-4deg); pointer-events: none; z-index: 4; opacity: 0; transition: opacity .12s; filter: drop-shadow(0 16px 24px rgba(0,0,0,.4)); }
+  .ghost.on { opacity: 1; }
+  .ghost.fly { transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .55s; transform: translate(-50%, -260%) scale(.35) rotate(18deg) !important; opacity: 0; }
+  .ghost.fall { transition: transform .4s ease-in, opacity .4s; transform: translate(-50%, 40%) rotate(-12deg) !important; opacity: 0; }
+  .debug { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-top: 12px; align-items: center; }
+  .debug b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .debug input[type=range] { width: 120px; accent-color: var(--violet); }
+  .attrib { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* tray */
+  .tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+  .tcard { position: relative; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 18px; padding: 12px; cursor: pointer; transition: .15s; min-height: 96px; }
+  .tcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .tcard.sel { border-color: var(--violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lav) 30%, transparent); }
+  .tcard .thumb { height: 74px; border-radius: 10px; background: var(--soft) center/cover; margin-bottom: 8px; display: grid; place-items: center; font-size: 26px; }
+  .tcard .t { font-weight: 600; font-size: 14px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tcard .x { position: absolute; top: 6px; right: 6px; width: 24px; height: 24px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: var(--ink); font-size: 14px; line-height: 1; display: none; }
+  .tcard:hover .x { display: block; }
+  .tcard .n { position: absolute; left: 10px; top: 10px; }
+  .addbar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .empty { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 14.5px; }
+  .empty svg { width: 64px; height: 64px; display: block; margin: 0 auto 8px; }
+  .yeetbar { display: flex; gap: 12px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+  .yeetbar .sel-name { flex: 1; min-width: 140px; font-size: 14px; color: var(--muted); }
+  .yeetbar .sel-name b { color: var(--ink); }
+  kbd { background: var(--soft); border-radius: 6px; padding: 1px 7px; font-size: 12px; border: 1px solid var(--line); }
+
+  /* right column */
+  .feed { display: grid; gap: 10px; max-height: 62vh; overflow: auto; padding-right: 2px; }
+  .sub { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--surface); animation: pop .35s ease; }
+  .sub.q { border-left: 4px solid var(--violet); }
+  .sub .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .sub img { width: 100%; border-radius: 12px; margin-top: 8px; display: block; }
+  .sub .row { display: flex; gap: 8px; margin-top: 10px; }
+  .sub.done { opacity: .45; }
+  @keyframes pop { from { transform: scale(.96) translateY(6px); opacity: 0; } }
+  .live { border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; background: var(--surface); }
+  .live .h { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; }
+  .live .h img { width: 38px; height: 38px; border-radius: 9px; object-fit: cover; }
+  .stats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .bar { margin-top: 8px; font-size: 13px; }
+  .bar .track { height: 9px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 3px; }
+  .bar .fill { height: 100%; background: linear-gradient(90deg, var(--violet), var(--lav)); border-radius: 99px; transition: width .4s ease; }
+  .badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--violet); color: #fff; font-size: 11px; padding: 0 5px; margin-left: 6px; }
+
+  /* dialog */
+  dialog { border: 0; border-radius: 26px; padding: 0; width: min(520px, 94vw); background: var(--bg); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(33,19,63,.5); }
+  dialog::backdrop { background: rgba(21,10,43,.55); backdrop-filter: blur(3px); }
+  dialog form { padding: 26px; display: grid; gap: 14px; }
+  .opt-row { display: flex; gap: 8px; }
+  .recap { position: fixed; inset: 0; z-index: 60; background: var(--bg); overflow: auto; padding: 56px 0; }
+
+  @media (max-width: 1180px) { .layout { grid-template-columns: 300px minmax(0, 1fr); } .layout > .col:last-child { grid-column: 1 / -1; } .feed { max-height: none; } }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap wide">
+    <a class="brand" href="/"><span class="logo" id="logo"></span>YEET Room</a>
+    <span id="navRoom" class="hidden" style="display:flex;gap:8px;align-items:center">
+      <span class="pill live" id="livePill">Live</span>
+      <span class="pill" id="navCode"></span>
+    </span>
+    <span class="spacer"></span>
+    <button class="icon-btn" onclick="toggleTheme()" title="Light / dark" aria-label="Toggle theme">☾</button>
+    <button class="btn danger sm hidden" id="endBtn">End room</button>
+  </div>
+</header>
+
+<!-- Before a room exists -->
+<section class="start wrap" id="start">
+  <div>
+    <span class="eyebrow">Host dashboard</span>
+    <h1>Ready to <span class="em">YEET</span> something?</h1>
+    <p class="muted" style="max-width:480px;margin:0 auto 28px">Create a temporary room. Your audience scans the QR code, and you can start throwing content to their phones straight away.</p>
+    <button class="btn primary big" id="createBtn">Create room</button>
+    <p class="muted" id="startErr" style="margin-top:16px;color:var(--warn)"></p>
+  </div>
+</section>
+
+<main class="wrap wide hidden" id="app">
+  <div class="layout">
+    <!-- LEFT: the room -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head"><span class="eyebrow">Join this room</span><span class="pill" id="wifiNote">same wifi</span></div>
+        <div class="qr"><img id="qr" alt="QR code to join the room"></div>
+        <div class="code" id="code">----</div>
+        <div class="joinurl" id="joinUrl"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:14px">
+          <button class="btn sm" id="copyBtn">Copy link</button>
+          <button class="btn sm" id="bigQr">Show QR big</button>
+        </div>
+      </section>
+      <section class="card">
+        <div class="card-head"><span class="eyebrow">In the room</span></div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:12px"><span class="big-num" id="count">0</span><span class="muted">phones connected</span></div>
+        <div class="people" id="people"><span class="muted" style="font-size:14px">Waiting for the first person to scan…</span></div>
+      </section>
+    </div>
+
+    <!-- CENTER: stage + tray -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <div><span class="eyebrow">The stage</span><h3 style="margin-top:4px">Pinch. Throw. <span class="em">YEET.</span></h3></div>
+          <button class="btn sm" id="camBtn">Turn on hand tracking</button>
+        </div>
+        <div class="stage" id="stage">
+          <video id="cam" playsinline muted></video>
+          <canvas id="ov"></canvas>
+          <div class="ghost" id="ghost"></div>
+          <div class="cam-off" id="camOff">
+            <div>
+              <svg class="lineart" viewBox="0 0 80 80" width="72" height="72" style="stroke:#B68AFF"><circle cx="40" cy="42" r="26" style="fill:#F5C7FF22"/><path d="M30 46V28a4 4 0 0 1 8 0v10"/><path d="M38 36v-8a4 4 0 0 1 8 0v10"/><path d="M46 38v-5a4 4 0 0 1 8 0v14c0 9-6 15-14 15-6 0-10-3-13-8l-5-9a3 3 0 0 1 5-3l3 4"/></svg>
+              <p id="camMsg">Hand tracking uses your laptop camera. The video never leaves this device. Pick an item below, pinch it, then flick your hand to throw. You can always use the YEET button instead.</p>
+              <button class="btn pink" id="camBtn2">Turn on hand tracking</button>
+            </div>
+          </div>
+          <div class="hud hidden" id="hud">
+            <span class="tag" id="gState">Starting…</span>
+            <span class="tag priv">🔒 camera stays on this laptop</span>
+          </div>
+        </div>
+        <div class="debug hidden" id="debug">
+          <span>pinch <b id="dRatio">–</b></span>
+          <span>speed <b id="dSpeed">–</b></span>
+          <label style="display:flex;align-items:center;gap:8px">throw sensitivity <input type="range" id="sens" min="0.5" max="3" step="0.1" value="1"><b id="sensV">1.0</b></label>
+        </div>
+        <p class="attrib hidden" id="attrib">Hand landmarks: Google MediaPipe Hand Landmarker. Pinch and throw detection: YEET's own logic on top.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div><span class="eyebrow">Ready to throw</span><h3 style="margin-top:4px">Your tray</h3></div></div>
+        <div class="addbar">
+          <button class="btn sm" data-add="image">🖼 Image</button>
+          <button class="btn sm" data-add="link">🔗 Link</button>
+          <button class="btn sm" data-add="note">📝 Note</button>
+          <button class="btn sm" data-add="question">❓ Question</button>
+          <button class="btn sm" data-add="poll">📊 Poll</button>
+        </div>
+        <div class="tray" id="tray" style="margin-top:14px"></div>
+        <div class="yeetbar">
+          <div class="sel-name" id="selName">Add something, then pick it.</div>
+          <button class="btn primary big" id="yeetBtn" disabled>YEET it <kbd style="background:rgba(255,255,255,.2);border-color:transparent;color:#fff">Space</kbd></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: inbox + live -->
+    <div class="col">
+      <section class="card">
+        <div class="card-head">
+          <div class="tabs" id="tabs">
+            <button class="on" data-tab="inbox">Thrown back<span class="badge hidden" id="inboxBadge">0</span></button>
+            <button data-tab="live">Live results</button>
+          </div>
+        </div>
+        <div class="feed" id="inboxFeed"><div class="empty">Questions, photos, links and feedback from the audience land here.</div></div>
+        <div class="feed hidden" id="liveFeed"><div class="empty">Things you've thrown show up here with catches, saves and poll results.</div></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Add content dialog -->
+<dialog id="dlg">
+  <form method="dialog" id="addForm">
+    <div class="card-head" style="margin:0"><h3 id="dlgTitle">Add</h3><button type="button" class="icon-btn" id="dlgClose" aria-label="Close">✕</button></div>
+    <div id="dlgBody"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" id="dlgCancel">Cancel</button><button class="btn primary" id="dlgOk" type="submit">Add to tray</button></div>
+  </form>
+</dialog>
+
+<dialog id="qrDlg"><form method="dialog" style="text-align:center"><div class="qr" style="max-width:420px;margin:0 auto"><img id="qrBig" alt="QR code"></div><div class="code" id="codeBig" style="font-size:96px"></div><p class="muted">Scan to join, no app needed</p><button class="btn" style="margin:0 auto">Close</button></form></dialog>
+
+<section class="recap hidden" id="recap"><div class="wrap" style="max-width:760px" id="recapBody"></div></section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/shared.js"></script>
+<script src="/gesture.js"></script>
+<script type="module" src="/host.js"></script>
+</body>
+</html>
