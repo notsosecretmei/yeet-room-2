@@ -156,7 +156,7 @@ io.on('connection', (socket) => {
       socket.data = { role: 'host', code: room.code, last: {} };
       socket.join(roomChannel(room));
       const joinUrl = `${baseUrlFor(origin)}/join?room=${room.code}`;
-      const qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360, color: { dark: '#21133F', light: '#FFFFFF' } });
+      const qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360, color: { dark: '#1A1411', light: '#FFFFFF' } });
       cb({ ok: true, code: room.code, hostKey: room.hostKey, joinUrl, qr });
     } catch (e) {
       cb({ ok: false, error: 'Could not create room' });
@@ -171,7 +171,7 @@ io.on('connection', (socket) => {
     socket.data = { role: 'host', code: room.code, last: {} };
     socket.join(roomChannel(room));
     const joinUrl = `${baseUrlFor(origin)}/join?room=${room.code}`;
-    const qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360, color: { dark: '#21133F', light: '#FFFFFF' } });
+    const qr = await QRCode.toDataURL(joinUrl, { margin: 1, width: 360, color: { dark: '#1A1411', light: '#FFFFFF' } });
     io.to(roomChannel(room)).emit('host:status', { online: true });
     cb({
       ok: true, code: room.code, joinUrl, qr,

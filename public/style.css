@@ -4,26 +4,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 
 :root {
-  --bg: #FBF8FF;
+  --bg: #FAF6EF;
   --surface: #FFFFFF;
-  --soft: #F3ECFF;
-  --ink: #21133F;
-  --muted: #6B5E86;
-  --line: #E6DDF5;
-  --violet: #7139C6;
-  --violet-2: #5D2AAE;
-  --lav: #B68AFF;
-  --pink: #F5C7FF;
-  --ok: #1F9D6B;
-  --warn: #D9534F;
-  --shadow: 0 1px 0 rgba(33,19,63,.04), 0 12px 32px -16px rgba(33,19,63,.25);
+  --soft: #F0E7D8;
+  --ink: #1A1411;
+  --muted: #7A6A5C;
+  --line: #E6DAC8;
+  --accent: #5A3320;
+  --accent-2: #3F2314;
+  --on-accent: #FFFFFF;
+  --tan: #C9A97C;
+  --sand: #E8D5B5;
+  --logo-bg: #1A1411;
+  --ok: #2F8F5B;
+  --warn: #C2453C;
+  --shadow: 0 1px 0 rgba(26,20,17,.04), 0 12px 32px -16px rgba(26,20,17,.28);
   --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --r: 22px;
 }
 :root[data-theme='dark'] {
-  --bg: #150A2B; --surface: #21133F; --soft: #2C1A52; --ink: #F6F0FF; --muted: #B9A9D8; --line: #3A2766;
-  --shadow: 0 12px 32px -16px rgba(0,0,0,.6);
+  --bg: #0F0B09; --surface: #1A1411; --soft: #2A1F19; --ink: #F4EBDD; --muted: #B3A28F; --line: #3B2D24;
+  --accent: #D9BF98; --accent-2: #E8D5B5; --on-accent: #1A1411; --tan: #8A6A4A; --sand: #4A3526; --logo-bg: #2A1F19;
+  --shadow: 0 12px 32px -16px rgba(0,0,0,.7);
 }
 
 * { box-sizing: border-box; }
@@ -37,12 +40,12 @@ h1 { font-size: clamp(44px, 7vw, 84px); }
 h2 { font-size: clamp(30px, 4vw, 46px); }
 h3 { font-size: 26px; }
 p { margin: 0; }
-a { color: var(--violet); }
+a { color: var(--accent); }
 button { font: inherit; color: inherit; cursor: pointer; }
 .muted { color: var(--muted); }
 .hidden { display: none !important; }
 .serif { font-family: var(--serif); }
-.em { font-style: italic; color: var(--violet); }
+.em { font-style: italic; color: var(--accent); }
 
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
@@ -50,7 +53,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 18px; height: 68px; }
 .brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 30px; text-decoration: none; color: var(--ink); }
-.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--ink); display: grid; place-items: center; }
+.logo { width: 36px; height: 36px; border-radius: 11px; background: var(--logo-bg); display: grid; place-items: center; }
 .logo svg { width: 22px; height: 22px; }
 .spacer { flex: 1; }
 
@@ -58,10 +61,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; color: var(--ink); transition: transform .15s ease, box-shadow .15s ease, background .15s; }
 .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .btn:active { transform: translateY(0) scale(.98); }
-.btn.primary { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 10px 24px -10px var(--violet); }
-.btn.primary:hover { background: var(--violet-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 10px 24px -10px var(--accent); }
+.btn.primary:hover { background: var(--accent-2); }
 .btn.dark { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-.btn.pink { background: var(--pink); border-color: var(--pink); color: #3a1670; }
+.btn.pink { background: var(--sand); border-color: var(--sand); color: var(--ink); }
 .btn.danger { color: var(--warn); }
 .btn.big { padding: 16px 28px; font-size: 17px; }
 .btn.sm { padding: 7px 13px; font-size: 13px; }
@@ -85,23 +88,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 input[type=text], input[type=url], textarea, select {
   width: 100%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 12px 14px; font: inherit; outline: none;
 }
-input:focus, textarea:focus { border-color: var(--lav); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lav) 25%, transparent); }
+input:focus, textarea:focus { border-color: var(--tan); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tan) 25%, transparent); }
 textarea { resize: vertical; min-height: 84px; }
 label.field { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
 
 /* tabs */
 .tabs { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 4px; gap: 2px; }
 .tabs button { border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--muted); }
-.tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(33,19,63,.12); }
+.tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(26,20,17,.12); }
 
 /* toast */
 #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 30px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-weight: 500; font-size: 14px; opacity: 0; pointer-events: none; transition: .3s; z-index: 100; max-width: 90vw; text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* thin line-art, Mandarin Bean-style */
-.lineart { stroke: var(--violet); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.lineart .a { stroke: var(--lav); }
-.lineart .p { fill: var(--pink); stroke: none; opacity: .7; }
+.lineart { stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lineart .a { stroke: var(--tan); }
+.lineart .p { fill: var(--sand); stroke: none; opacity: .7; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }

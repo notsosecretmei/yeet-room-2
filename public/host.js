@@ -146,6 +146,8 @@ $$('[data-add]').forEach((b) => (b.onclick = () => {
   dlg.showModal();
 }));
 $('#dlgClose').onclick = $('#dlgCancel').onclick = () => dlg.close();
+// Return focus to the page (not the button that opened the dialog) so Space means YEET, not "open the dialog again".
+dlg.addEventListener('close', () => document.activeElement && document.activeElement.blur());
 $('#addForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = (id) => ($('#' + id)?.value || '').trim();
@@ -379,12 +381,12 @@ function drawHand(lm) {
   ctx.clearRect(0, 0, r.width, r.height);
   if (!lm) return;
   const pts = lm.map(toStage);
-  ctx.fillStyle = 'rgba(245,199,255,.75)';
+  ctx.fillStyle = 'rgba(232,213,181,.85)';
   for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 6.3); ctx.fill(); }
   const a = pts[4], b = pts[8];
-  ctx.strokeStyle = holding ? '#B68AFF' : 'rgba(255,255,255,.7)'; ctx.lineWidth = holding ? 4 : 2;
+  ctx.strokeStyle = holding ? '#E8D5B5' : 'rgba(255,255,255,.7)'; ctx.lineWidth = holding ? 4 : 2;
   ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-  ctx.fillStyle = holding ? '#7139C6' : '#fff';
+  ctx.fillStyle = holding ? '#C9A97C' : '#fff';
   for (const p of [a, b]) { ctx.beginPath(); ctx.arc(p.x, p.y, holding ? 9 : 6, 0, 6.3); ctx.fill(); }
 }
 

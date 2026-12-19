@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
-<meta name="theme-color" content="#21133F">
+<meta name="theme-color" content="#1A1411">
 <title>YEET Room</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%2321133F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%275%27 fill=%27%23F5C7FF%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
@@ -20,8 +20,8 @@
   .nav-b { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom); }
   .nav-b button { border: 0; background: none; padding: 10px 4px 9px; font-size: 12px; font-weight: 600; color: var(--muted); display: grid; gap: 2px; justify-items: center; position: relative; }
   .nav-b button span { font-size: 21px; line-height: 1; }
-  .nav-b button.on { color: var(--violet); }
-  .nav-b .dot { position: absolute; top: 6px; left: 56%; min-width: 17px; height: 17px; border-radius: 9px; background: var(--pink); color: #3a1670; font-size: 11px; display: none; place-items: center; padding: 0 4px; }
+  .nav-b button.on { color: var(--accent); }
+  .nav-b .dot { position: absolute; top: 6px; left: 56%; min-width: 17px; height: 17px; border-radius: 9px; background: var(--accent); color: var(--on-accent); font-size: 11px; display: none; place-items: center; padding: 0 4px; }
 
   /* join screen */
   .center { min-height: 100%; display: grid; place-items: center; text-align: center; padding: 20px; }
@@ -29,13 +29,13 @@
   .codein { font-family: var(--serif); font-size: 44px; letter-spacing: .3em; text-align: center; text-transform: uppercase; padding-left: .3em; }
 
   /* catch stage */
-  #catchPane { padding: 0; background: radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--lav) 28%, var(--bg)), var(--bg) 62%); overflow: hidden; touch-action: none; }
+  #catchPane { padding: 0; background: radial-gradient(circle at 50% 18%, color-mix(in srgb, var(--tan) 28%, var(--bg)), var(--bg) 62%); overflow: hidden; touch-action: none; }
   .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 30px; }
   .wait svg { width: 110px; height: 110px; animation: bob 3.2s ease-in-out infinite; }
   @keyframes bob { 50% { transform: translateY(-12px); } }
   .hint { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; color: var(--muted); font-size: 13px; pointer-events: none; }
   .queue { position: absolute; top: 14px; right: 14px; }
-  .fcard { position: absolute; left: 50%; top: 50%; width: min(78vw, 330px); margin: -150px 0 0 calc(min(78vw, 330px) / -2); background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 14px; box-shadow: 0 26px 50px -20px rgba(33,19,63,.55); touch-action: none; user-select: none; cursor: grab; will-change: transform; }
+  .fcard { position: absolute; left: 50%; top: 50%; width: min(78vw, 330px); margin: -150px 0 0 calc(min(78vw, 330px) / -2); background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 14px; box-shadow: 0 26px 50px -20px rgba(26,20,17,.55); touch-action: none; user-select: none; cursor: grab; will-change: transform; }
   .fcard .inner { animation: bobc 2.6s ease-in-out infinite; }
   @keyframes bobc { 50% { transform: translateY(-8px) rotate(.6deg); } }
   .fcard.enter { animation: flyin .7s cubic-bezier(.2,.9,.25,1.1) both; }
@@ -43,7 +43,7 @@
   .fcard .pic { height: 190px; border-radius: 18px; background: var(--soft) center/cover; display: grid; place-items: center; font-size: 60px; }
   .fcard .ttl { font-family: var(--serif); font-size: 26px; line-height: 1.1; margin: 12px 4px 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .fcard .tm { height: 5px; border-radius: 9px; background: var(--soft); margin: 10px 4px 2px; overflow: hidden; }
-  .fcard .tm i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--violet), var(--pink)); transform-origin: left; }
+  .fcard .tm i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--sand)); transform-origin: left; }
   .fcard.go { transition: transform .45s cubic-bezier(.3,.7,.2,1), opacity .45s; transform: translateY(-60vh) scale(.3) rotate(10deg) !important; opacity: 0; }
   .sparkle { position: absolute; pointer-events: none; font-size: 22px; animation: spark .9s ease-out forwards; }
   @keyframes spark { to { transform: translate(var(--dx), var(--dy)) scale(.2) rotate(180deg); opacity: 0; } }
@@ -65,9 +65,9 @@
   .rcard small { color: var(--muted); }
 
   /* sheet */
-  .sheet-bg { position: fixed; inset: 0; background: rgba(21,10,43,.5); z-index: 50; display: none; }
+  .sheet-bg { position: fixed; inset: 0; background: rgba(15,11,9,.5); z-index: 50; display: none; }
   .sheet-bg.on { display: block; }
-  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; background: var(--bg); border-radius: 28px 28px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -20px 50px -20px rgba(33,19,63,.5); }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 51; background: var(--bg); border-radius: 28px 28px 0 0; padding: 18px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 88dvh; overflow: auto; transform: translateY(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); box-shadow: 0 -20px 50px -20px rgba(26,20,17,.5); }
   .sheet.on { transform: none; }
   .grab { width: 44px; height: 5px; border-radius: 9px; background: var(--line); margin: 0 auto 14px; }
   .sheet img.full { width: 100%; max-height: 46dvh; object-fit: contain; background: var(--soft); border-radius: 18px; display: block; margin-bottom: 12px; }
@@ -75,15 +75,15 @@
   .react button { flex: 1; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; font-size: 22px; padding: 8px 0; }
   .react button:active { transform: scale(1.25); }
   .opt { display: block; width: 100%; text-align: left; border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 12px 14px; margin-bottom: 8px; position: relative; overflow: hidden; font-weight: 600; }
-  .opt .f { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--lav) 35%, transparent); width: 0; transition: width .4s; }
+  .opt .f { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--tan) 35%, transparent); width: 0; transition: width .4s; }
   .opt span { position: relative; display: flex; justify-content: space-between; }
-  .opt.mine { border-color: var(--violet); }
+  .opt.mine { border-color: var(--accent); }
   .seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
   .seg button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 10px 2px; font-size: 12px; font-weight: 600; display: grid; gap: 2px; justify-items: center; }
   .seg button span { font-size: 20px; }
-  .seg button.on { border-color: var(--violet); background: var(--soft); color: var(--violet); }
+  .seg button.on { border-color: var(--accent); background: var(--soft); color: var(--accent); }
   .toggle { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 14px; }
-  .toggle input { width: 20px; height: 20px; accent-color: var(--violet); }
+  .toggle input { width: 20px; height: 20px; accent-color: var(--accent); }
   .fly-out { animation: flyout .6s ease-in forwards; }
   @keyframes flyout { to { transform: translateY(-40vh) scale(.5) rotate(8deg); opacity: 0; } }
 </style>

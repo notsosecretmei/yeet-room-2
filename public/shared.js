@@ -43,4 +43,4 @@ window.fileToDataUrl = function (file, maxSide = 1280, quality = 0.82) {
 
 window.esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-window.LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#F5C7FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V6.2a1.4 1.4 0 0 1 2.8 0V10"/><path d="M9.8 9.5V4.8a1.4 1.4 0 0 1 2.8 0V10"/><path d="M12.6 9.6V5.6a1.4 1.4 0 0 1 2.8 0v5.4"/><path d="M15.4 8.8a1.4 1.4 0 0 1 2.8 0v5.6c0 3.6-2.4 6-5.8 6h-.6c-2.2 0-3.6-1-4.8-2.6L4.2 14c-.6-.9.1-2 1.1-2 .5 0 .9.2 1.2.6L7 13"/></svg>`;
+window.LOGO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="#E8D5B5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V6.2a1.4 1.4 0 0 1 2.8 0V10"/><path d="M9.8 9.5V4.8a1.4 1.4 0 0 1 2.8 0V10"/><path d="M12.6 9.6V5.6a1.4 1.4 0 0 1 2.8 0v5.4"/><path d="M15.4 8.8a1.4 1.4 0 0 1 2.8 0v5.6c0 3.6-2.4 6-5.8 6h-.6c-2.2 0-3.6-1-4.8-2.6L4.2 14c-.6-.9.1-2 1.1-2 .5 0 .9.2 1.2.6L7 13"/></svg>`;
